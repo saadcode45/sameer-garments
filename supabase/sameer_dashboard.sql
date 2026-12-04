@@ -32,7 +32,7 @@
 -- Until this runs, the site keeps working on its bundled catalogue
 -- (lib/products.js) and /studio shows exactly what is missing instead
 -- of fake data. Nothing here invents a price: every seeded product
--- has price_pkr NULL, so the site shows "Price on WhatsApp" until
+-- has price_pkr NULL, so the site shows no price until
 -- the shop confirms a price in /studio. The seeded product photos
 -- are the web-sourced style images from the design MVP — replace them
 -- with the shop's own photos before showing the site to the shop
@@ -168,7 +168,7 @@ insert into public.sameer_settings (key, value) values
 ('hero_eyebrow', 'The Ivory Edit · Sadar Bazar'),
 ('hero_title_1', 'Two shops.'),
 ('hero_title_2', 'One standard of elegance.'),
-('hero_sub', 'Gents and ladies clothing under one roof in the heart of Chowk Azam. Pick your shop, find your piece — the price is one WhatsApp message away.'),
+('hero_sub', 'Dono shops, ek hi standard — Gents aur Ladies, Sadar Bazar, Chowk Azam mein ek hi chhat ke neeche. Apni pasand chunein, bag mein daalein, WhatsApp par order karein.'),
 ('tiktok_handle', '@sameer.garments1'),
 ('announcement', '')
 on conflict (key) do nothing;

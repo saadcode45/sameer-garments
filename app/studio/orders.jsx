@@ -116,7 +116,7 @@ export default function OrdersTab({ orders, intents, products, costs, reload }) 
               <select value={it.slug} onChange={(e) => setItems((arr) => arr.map((x, i) => (i === idx ? { ...x, slug: e.target.value } : x)))}>
                 {products.map((p) => (
                   <option key={p.slug} value={p.slug}>
-                    {p.title} — {formatPrice(effectivePrice(p)) || "Price on WhatsApp"}
+                    {p.title} — {formatPrice(effectivePrice(p)) || "No price yet"}
                   </option>
                 ))}
               </select>

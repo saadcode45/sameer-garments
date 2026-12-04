@@ -135,7 +135,7 @@ function ProductForm({ initial, categories, onClose, reload }) {
           </select>
         </label>
         <label className="st-field">
-          <span>Price (Rs) — blank = Price on WhatsApp</span>
+          <span>Price (Rs) — blank = no price shown</span>
           <input type="number" min="1" value={form.price_pkr} onChange={(e) => set({ price_pkr: e.target.value })} placeholder="e.g. 2999" />
         </label>
         <label className="st-field">
@@ -271,7 +271,7 @@ export default function ProductsTab({ products, costs, categories, reload }) {
             <div className="st-row-main">
               <h3>{p.title}</h3>
               <p>
-                {p.category || "—"} · {formatPrice(p.price_pkr) || "Price on WhatsApp"}
+                {p.category || "—"} · {formatPrice(p.price_pkr) || "No price yet"}
                 {p.is_on_sale && p.sale_price_pkr ? ` · SALE ${formatPrice(p.sale_price_pkr)}` : ""}
                 {costs[p.slug] ? ` · cost ${formatPrice(costs[p.slug])}` : " · cost not set"}
               </p>
@@ -320,7 +320,7 @@ export function SaleTab({ products, reload }) {
   return (
     <div>
       <p className="st-note">
-        Put a product on sale and the site shows its sale price with the old price crossed out, plus a SALE badge — automatically. Leave the sale price blank and the product keeps showing Price on WhatsApp.
+        Put a product on sale and the site shows its sale price with the old price crossed out, plus a SALE badge — automatically. Leave the sale price blank and the product keeps its regular price (or no price, if none is set).
       </p>
       {status && <p className="st-status">{status}</p>}
       <p className="st-note"><strong>{onSale.length} on sale now.</strong></p>
@@ -332,7 +332,7 @@ export function SaleTab({ products, reload }) {
               <div className="st-row-main">
                 <h3>{p.title}</h3>
                 <p>
-                  Price {formatPrice(p.price_pkr) || "Price on WhatsApp"}
+                  Price {formatPrice(p.price_pkr) || "not set yet"}
                   {p.is_on_sale && p.sale_price_pkr ? ` → sale ${formatPrice(p.sale_price_pkr)}` : ""}
                 </p>
               </div>

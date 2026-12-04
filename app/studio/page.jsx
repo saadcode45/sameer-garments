@@ -208,7 +208,7 @@ function DashboardTab({ products, orders, intents, setup, settings, costs, setTa
     {
       id: "prices",
       done: pricesConfirmed,
-      text: "Add prices only when the shop confirms them — every product currently shows Price on WhatsApp, and no price is shown until you add one in Products.",
+      text: "Add prices for every product in Products — a product shows no price on the site until you add one.",
       tab: "products",
       action: "Go to Products",
     },

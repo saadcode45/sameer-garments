@@ -1,6 +1,6 @@
 "use client";
 
-import { formatPrice, waLink } from "../lib/products";
+import { effectivePrice, formatPrice, waLink } from "../lib/products";
 import { useState } from "react";
 
 export function IconPlay() {
@@ -23,12 +23,12 @@ export function Price({ product, pricePkr }) {
   }
   const formatted = formatPrice(pricePkr ?? (product ? product.price_pkr : null));
   if (formatted) return <span className="price">{formatted}</span>;
-  return <span className="price-ask">Price on WhatsApp</span>;
+  return null;
 }
 
 // Compact product card, per the approved MVP B fix: small text so
 // the card stays compact and both buttons fit side by side.
-// Photo, ONE badge only, name, category + shop, Price on WhatsApp,
+// Photo, ONE badge only, name, category + shop, price (only when set),
 // + Add and Order. Detail sheet opens when the card is tapped.
 // Photos are web-sourced style images from the design MVP — stand-ins
 // until the shop supplies its own product photos.
@@ -69,7 +69,7 @@ export default function ProductCard({ product: p, index = 0, layout = "grid", on
       <div className="product-body">
         <h3>{p.title}</h3>
         <p className="product-cat">{p.category}</p>
-        <span className="price-note">Price on WhatsApp</span>
+        <Price product={p} />
         {layout === "list" && <p className="product-note">{p.note}</p>}
         <div className="product-foot">
           <button type="button" className="add-btn" onClick={handleAdd} aria-label={`Add ${p.title} to bag`}>

@@ -47,8 +47,8 @@ function IconList() {
 // pills live in one horizontal scroll strip, never a tall wrapping
 // block. Product detail opens through onSelect (the sheet lives in
 // AppShell, so a product tapped anywhere opens the same detail).
-// No price sorts: every product shows Price on WhatsApp until the
-// shop confirms a price, so price ordering would be meaningless.
+// No price sorts: most products have no price yet, so price ordering
+// would be meaningless until the shop adds prices.
 export default function Shop({
   products,
   initialFilter = "All",
@@ -58,7 +58,7 @@ export default function Shop({
   filters,
   heading = "The Full Collection",
   eyebrow = "Both Shops",
-  lead = "Every featured piece from both shops, in one place. Filter by shop or category — prices are confirmed on WhatsApp.",
+  lead = "Dono shops ke featured pieces, ek hi jagah — shop ya category se filter karein.",
   showShopFilter = true,
 }) {
   const FILTERS_LIST = filters?.length ? filters : FILTERS;
@@ -217,9 +217,9 @@ export default function Shop({
       {visible.length === 0 ? (
         <div className="empty">
           <h3>Nothing matches that search</h3>
-          <p>Try a different word, or clear the search and browse the full collection. Prices are confirmed on WhatsApp.</p>
+          <p>Try a different word, or clear the search and browse the full collection.</p>
           <div className="empty-actions">
-            <a className="btn btn-whatsapp btn-sm" href={waLink(`Assalam-o-Alaikum Sameer Garments, I want to see the ${filter}. What is the price?`)}>
+            <a className="btn btn-whatsapp btn-sm" href={waLink(`Assalam-o-Alaikum Sameer Garments, I want to see the ${filter}. Please share details.`)}>
               Ask on WhatsApp
             </a>
             <button className="btn btn-outline-dark btn-sm" onClick={() => { setQuery(""); setFilter("All"); setShop("all"); }}>

@@ -140,12 +140,14 @@ export default function AppShell({ products, settings, categories: liveCategorie
     [cart, products]
   );
   const cartCount = cartItems.reduce((n, i) => n + i.qty, 0);
-  const cartUnpriced = cartItems.some((i) => !formatPrice(effectivePrice(i)));
   const cartTotal = cartItems.reduce((n, i) => n + (Number(effectivePrice(i)) || 0) * i.qty, 0);
   const cartWaLink = waL(
     `Assalam-o-Alaikum Sameer Garments, I want to order:\n${cartItems
-      .map((i) => `• ${i.title} x${i.qty} — ${formatPrice((effectivePrice(i) || 0) * i.qty) || "price on WhatsApp"}`)
-      .join("\n")}\nTotal: ${formatPrice(cartTotal) || "to be confirmed"}\nPlease confirm my order.`
+      .map((i) => {
+        const line = formatPrice((effectivePrice(i) || 0) * i.qty);
+        return line ? `• ${i.title} x${i.qty} — ${line}` : `• ${i.title} x${i.qty}`;
+      })
+      .join("\n")}${cartTotal > 0 ? `\nTotal: ${formatPrice(cartTotal)}` : ""}\nPlease confirm my order.`
   );
 
   const goPage = (id) => {
@@ -234,7 +236,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                   <span>{S.hero_title_1 || "Two shops."}</span>
                   <span>{S.hero_title_2 || "One standard of elegance."}</span>
                 </h1>
-                <p className="hero-sub">{S.hero_sub || "Gents and ladies clothing under one roof in the heart of Chowk Azam. Pick your shop, find your piece — the price is one WhatsApp message away."}</p>
+                <p className="hero-sub">{S.hero_sub || "Dono shops, ek hi standard — Gents aur Ladies, Sadar Bazar, Chowk Azam mein ek hi chhat ke neeche. Apni pasand chunein, bag mein daalein, WhatsApp par order karein."}</p>
                 <div className="hero-ctas">
                   <button className="btn btn-navy" onClick={() => goPage("gents")}>Shop Gents</button>
                   <button className="btn btn-outline-navy" onClick={() => goPage("ladies")}>Shop Ladies</button>
@@ -284,7 +286,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                   </figure>
                   <span className="hero-chip">Sadar Bazar · Chowk Azam</span>
                 </div>
-                <p className="hero-tap-hint">Tap either photo to bring it forward</p>
+                <p className="hero-tap-hint">Kisi bhi photo par tap karein — woh aage aa jayegi</p>
               </div>
             </section>
 
@@ -292,7 +294,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
               <div className="container trust-grid">
                 <div><strong>2 Shops</strong><span>Gents &amp; Ladies</span></div>
                 <div><strong>Sadar Bazar</strong><span>Chowk Azam, Layyah</span></div>
-                <div><strong>WhatsApp Order</strong><span>Price in one message</span></div>
+                <div><strong>WhatsApp Order</strong><span>Ghar baithe order karein</span></div>
               </div>
             </section>
 
@@ -301,7 +303,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                 <div className="view-head">
                   <p className="section-no">— No. 01</p>
                   <h2>Shop by Category</h2>
-                  <p className="section-lead">Start with a department — every piece inside is one WhatsApp message away from its price.</p>
+                  <p className="section-lead">Apni pasand ka section chunein — Gents ho ya Ladies, har category mein kuch na kuch khaas hai.</p>
                 </div>
                 <div className="cat-rail" aria-label="Shop by category">
                   {(cats || []).length
@@ -324,7 +326,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                 <div className="view-head" style={{ marginTop: 36 }}>
                   <p className="section-no">— No. 02</p>
                   <h2>Trending Now</h2>
-                  <p className="section-lead">The pieces everyone is asking about at both shops right now.</p>
+                  <p className="section-lead">Dono shops ke sab se pasandida pieces, ek jagah.</p>
                   <button className="view-more" onClick={() => goShop("All")}>View all →</button>
                 </div>
                 <div className="product-grid">
@@ -336,7 +338,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                 <div className="view-head" style={{ marginTop: 36 }}>
                   <p className="section-no">— No. 03</p>
                   <h2>New In</h2>
-                  <p className="section-lead">The latest pieces to arrive at both shops this season.</p>
+                  <p className="section-lead">Dono shops mein abhi abhi aaye naye designs.</p>
                   <button className="view-more" onClick={() => goPage("new")}>See all new →</button>
                 </div>
                 <div className="product-grid">
@@ -352,14 +354,14 @@ export default function AppShell({ products, settings, categories: liveCategorie
                 <ol className="why-list">
                   <li><span className="why-num">01</span><div><h3>Two shops, one address</h3><p>The gents shop and the ladies shop sit side by side in Sadar Bazar, Chowk Azam — one trip covers the whole family.</p></div></li>
                   <li><span className="why-num">02</span><div><h3>His &amp; hers, under one roof</h3><p>Shalwar kameez, waistcoats and casual wear for him; embroidered formals, printed lawn and kurtis for her.</p></div></li>
-                  <li><span className="why-num">03</span><div><h3>Price first, on WhatsApp</h3><p>Message us the piece you like on {waDisp} and we confirm its price before you visit or order — no guessing at the counter.</p></div></li>
+                  <li><span className="why-num">03</span><div><h3>TikTok par bhi dekhiye</h3><p>Naye styles aur latest arrivals pehle {S.tiktok_handle || TIKTOK_HANDLE} par dekhiye — phir shop par aa kar le jaiye.</p></div></li>
                   <li><span className="why-num">04</span><div><h3>Walk in, or order from home</h3><p>Visit us in Sadar Bazar, or place the whole order on WhatsApp from wherever you are.</p></div></li>
                 </ol>
 
                 <div className="view-head" style={{ marginTop: 36 }}>
                   <p className="section-no">— No. 05</p>
                   <h2>Visit Us</h2>
-                  <p className="section-lead">Both shops sit side by side in Sadar Bazar — walk in, or order from home on WhatsApp.</p>
+                  <p className="section-lead">Dono shops Sadar Bazar mein side by side hain — khud aa kar dekh lein, ya ghar baithe WhatsApp par order karein.</p>
                   <button className="view-more" onClick={() => goPage("visit")}>Visit page →</button>
                 </div>
                 <div className="visit-teaser">
@@ -371,7 +373,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                 </div>
                 <footer className="app-footer">
                   <p><strong>Sameer Garments</strong> — Gents &amp; Ladies, Sadar Bazar, Chowk Azam, Layyah.</p>
-                  <p>Prices are shared on WhatsApp unless a price is shown on the product. Product photos are style images until the shop supplies its own photos.</p>
+                  <p>Product photos are style images until the shop supplies its own photos.</p>
                 </footer>
               </div>
             </section>
@@ -392,7 +394,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                 showShopFilter={false}
                 heading="The Gents Edit"
                 eyebrow="The Gents Shop"
-                lead="Crisp kameez shalwar, tailored waistcoats and easy casual wear — from the gents shop in Sadar Bazar."
+                lead="Sharp shalwar kameez, tailored waistcoats aur easy casual wear — Gents shop, Sadar Bazar se."
               />
             </div>
           </div>
@@ -412,7 +414,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                 showShopFilter={false}
                 heading="The Ladies Edit"
                 eyebrow="The Ladies Shop"
-                lead="Embroidered formals, printed lawn and kurtis for every day — from the ladies shop in Sadar Bazar."
+                lead="Embroidered formals, printed lawn aur kurtis — har din ke liye, Ladies shop, Sadar Bazar se."
               />
             </div>
           </div>
@@ -448,7 +450,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                 showShopFilter={false}
                 heading="New In"
                 eyebrow="Just Arrived"
-                lead="The latest pieces to arrive at both shops this season. Ask the price on WhatsApp, or add to your bag and order them together."
+                lead="Fresh pieces, dono shops se — bag mein daalein aur ek saath order karein."
               />
             </div>
           </div>
@@ -459,9 +461,9 @@ export default function AppShell({ products, settings, categories: liveCategorie
           <div className="view" key="visit">
             <section className="section section-tight">
               <div className="container">
-                <p className="page-eyebrow">— Find Us</p>
+                <p className="page-eyebrow">— Hum Se Miliye</p>
                 <h1 className="page-title">Visit Us</h1>
-                <p className="page-lead">Both shops sit side by side in Sadar Bazar — walk in, call us, or order from home on WhatsApp.</p>
+                <p className="page-lead">Dono shops Sadar Bazar mein side by side hain — khud aaiye, call karein, ya ghar baithe WhatsApp par order karein.</p>
                 <div className="visit-grid">
                   <div className="visit-card">
                     <h3>Sameer Garments</h3>
@@ -478,7 +480,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                   <div className="visit-card">
                     <h3>Find us</h3>
                     <p style={{ margin: "0 0 12px", fontSize: 15, color: "var(--muted)" }}>
-                      Two shops — Gents and Ladies — side by side in Sadar Bazar, Chowk Azam, Layyah.
+                      Gents aur Ladies — dono shops Sadar Bazar, Chowk Azam, Layyah mein side by side hain.
                     </p>
                     <a
                       className="btn btn-navy"
@@ -500,15 +502,15 @@ export default function AppShell({ products, settings, categories: liveCategorie
           <div className="view" key="cart">
             <section className="section section-tight">
               <div className="container">
-                <p className="page-eyebrow">— Your Selection</p>
+                <p className="page-eyebrow">— Aap Ki Pasand</p>
                 <h1 className="page-title">Your Bag</h1>
-                <p className="page-lead">Pieces you have picked from both shops. Send the list on WhatsApp and we will confirm every price.</p>
+                <p className="page-lead">Apni pasand ki cheezein chunein, bag mein daalein aur WhatsApp par order bhej dein.</p>
                 {cartItems.length === 0 ? (
                   <div className="empty">
-                    <h3>Your bag is empty</h3>
-                    <p>Nothing in here yet — pick a piece from the Gents or Ladies shop and add it.</p>
+                    <h3>Abhi bag khaali hai</h3>
+                    <p>Kuch pasand aaye to bag mein daalein — Gents ya Ladies, dono shops se chunein.</p>
                     <div className="empty-actions">
-                      <button type="button" className="btn btn-navy" onClick={() => goShop("All")}>Shop now</button>
+                      <button type="button" className="btn btn-navy" onClick={() => goShop("All")}>Shopping shuru karein</button>
                     </div>
                   </div>
                 ) : (
@@ -524,7 +526,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
                           )}
                           <div className="cart-main">
                             <h3>{i.title}</h3>
-                            <p>{formatPrice(effectivePrice(i)) || "Price on WhatsApp"}</p>
+                            {formatPrice(effectivePrice(i)) ? <p>{formatPrice(effectivePrice(i))}</p> : null}
                           </div>
                           <div className="cart-qty" aria-label={`Quantity for ${i.title}`}>
                             <button type="button" className="qty-btn" onClick={() => setQty(i.slug, i.qty - 1)} aria-label="Decrease quantity">−</button>
@@ -538,22 +540,20 @@ export default function AppShell({ products, settings, categories: liveCategorie
                         </article>
                       ))}
                     </div>
-                    <div className="cart-total">
-                      <span>Total</span>
-                      <strong>{formatPrice(cartTotal) || "To be confirmed"}</strong>
-                    </div>
-                    {cartUnpriced && (
-                      <p className="cart-note">Some items have no price yet — the shop will confirm those on WhatsApp.</p>
-                    )}
+                    {cartTotal > 0 ? (
+                      <div className="cart-total">
+                        <span>Total</span>
+                        <strong>{formatPrice(cartTotal)}</strong>
+                      </div>
+                    ) : null}
                     <a
                       className="btn btn-whatsapp btn-block"
                       style={{ marginTop: 16 }}
                       href={cartWaLink}
                       onClick={() => logOrderIntent({ title: "Cart order", total: cartTotal })}
                     >
-                      Send Order on WhatsApp — {formatPrice(cartTotal) || "to be confirmed"}
+                      {cartTotal > 0 ? `Send Order on WhatsApp — ${formatPrice(cartTotal)}` : "Send Order on WhatsApp"}
                     </a>
-                    <p className="cart-note">Prices are confirmed on WhatsApp before anything is final.</p>
                     <button type="button" className="btn btn-outline-navy btn-block" style={{ marginTop: 10 }} onClick={() => goShop("All")}>
                       Continue shopping
                     </button>
@@ -588,25 +588,25 @@ export default function AppShell({ products, settings, categories: liveCategorie
                 <p className="product-cat">{selected.category} · {shopLabel(selected.shop)}</p>
                 <h3>{selected.title}</h3>
                 <p className="sheet-note">{selected.note}</p>
-                <div className="sheet-price-row">
-                  <Price product={selected} />
-                  <span className="sheet-price-hint">
-                    {formatPrice(effectivePrice(selected)) ? "Order on WhatsApp" : "Price shared on WhatsApp"}
-                  </span>
-                </div>
+                {formatPrice(effectivePrice(selected)) ? (
+                  <div className="sheet-price-row">
+                    <Price product={selected} />
+                    <span className="sheet-price-hint">Order on WhatsApp</span>
+                  </div>
+                ) : null}
                 <button
                   type="button"
                   className="btn btn-outline-navy btn-block"
                   onClick={() => addToCart(selected)}
                 >
-                  Add to Bag — {formatPrice(effectivePrice(selected)) || "Price on WhatsApp"}
+                  {formatPrice(effectivePrice(selected)) ? `Add to Bag — ${formatPrice(effectivePrice(selected))}` : "Add to Bag"}
                 </button>
                 <a
                   className="btn btn-whatsapp btn-block"
                   href={waLink(selected.ask)}
                   onClick={() => logOrderIntent({ slug: selected.slug, title: selected.title, total: effectivePrice(selected) })}
                 >
-                  Order on WhatsApp — {formatPrice(effectivePrice(selected)) ? formatPrice(effectivePrice(selected)) : "ask price"}
+                  {formatPrice(effectivePrice(selected)) ? `Order on WhatsApp — ${formatPrice(effectivePrice(selected))}` : "Order on WhatsApp"}
                 </a>
                 {selected.tiktok_url && (
                   <a className="btn btn-outline-navy btn-block" href={selected.tiktok_url} target="_blank" rel="noreferrer">
@@ -614,17 +614,17 @@ export default function AppShell({ products, settings, categories: liveCategorie
                   </a>
                 )}
                 <p className="sheet-meta">
-                  {S.address || ADDRESS} · WhatsApp {waDisp} · No account needed — order straight on WhatsApp.
+                  {S.address || ADDRESS} · WhatsApp {waDisp} · Koi account nahi chahiye — seedha WhatsApp par order karein.
                 </p>
                 {related.length > 0 && (
                   <div className="related">
-                    <h4>You may also like</h4>
+                    <h4>Aap ko ye bhi pasand aa sakte hain</h4>
                     <div className="related-list">
                       {related.map((r) => (
                         <button key={r.slug} className="related-item" onClick={() => setSelected(r)}>
                           <span className="related-tile" aria-hidden="true">{r.tile}</span>
                           <span className="related-name">{r.title}</span>
-                          <span className="related-price">{formatPrice(effectivePrice(r)) || "Price on WhatsApp"}</span>
+                          {formatPrice(effectivePrice(r)) ? <span className="related-price">{formatPrice(effectivePrice(r))}</span> : null}
                         </button>
                       ))}
                     </div>

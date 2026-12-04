@@ -2,8 +2,9 @@
    Warm ivory #F7F3EC, deep navy #14263D, muted brass accents,
    Playfair Display headlines, Jost interface. Mobile-first web app:
    7 hash-routed pages, glass header, 7-tab bottom bar that fits a
-   360px phone with no page-level sideways scroll. Showcase only —
-   every product says Price on WhatsApp until the shop confirms one. */
+   360px phone with no page-level sideways scroll. Showcase — every
+   product shows its real price once the shop adds one in /studio;
+   until then no price is shown. */
 
 :root{
   --ivory:#F7F3EC;
@@ -89,7 +90,13 @@ p{margin:0}
 .hero-title{font-size:clamp(38px,10.5vw,64px);font-weight:700}
 .hero-title span{display:block}
 .hero-sub{margin:14px 0 0;font-size:16px;color:var(--muted);max-width:34em}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.hero-ctas .btn{width:100%;min-height:48px;padding:12px 10px;font-size:14.5px}
+.hero-ctas .btn-whatsapp{grid-column:1/-1}
+@media (min-width:700px){
+  .hero-ctas{grid-template-columns:repeat(3,1fr)}
+  .hero-ctas .btn-whatsapp{grid-column:auto}
+}
 .hero-visual{position:relative;margin-top:28px;perspective:1100px;min-height:340px}
 .hero-card{position:absolute;margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lift);background:var(--paper);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,translate .35s ease,scale .35s ease;will-change:transform;cursor:pointer}
 .hero-card img{width:100%;height:100%;object-fit:cover}
@@ -208,6 +215,7 @@ p{margin:0}
 .visit-label{flex:0 0 110px;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
 .visit-row a{color:var(--navy);font-weight:600}
 .visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.visit-actions .btn,.visit-teaser .btn{min-height:44px}
 
 /* ---------- Cart ---------- */
 .cart-list{display:grid;gap:12px;margin-top:18px}
