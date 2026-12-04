@@ -57,8 +57,8 @@ export default function Shop({
   onAdd,
   filters,
   heading = "The Full Collection",
-  eyebrow = "Both Shops",
-  lead = "Dono shops ke featured pieces, ek hi jagah — shop ya category se filter karein.",
+  eyebrow = "",
+  lead = "",
   showShopFilter = true,
 }) {
   const FILTERS_LIST = filters?.length ? filters : FILTERS;
@@ -133,9 +133,9 @@ export default function Shop({
 
   return (
     <div className="shop">
-      <p className="page-eyebrow">— {eyebrow}</p>
+      {eyebrow ? <p className="page-eyebrow">— {eyebrow}</p> : null}
       <h1 className="page-title">{heading}</h1>
-      <p className="page-lead">{lead}</p>
+      {lead ? <p className="page-lead">{lead}</p> : null}
 
       <div className="toolbar">
         <label className="search">
@@ -217,7 +217,7 @@ export default function Shop({
       {visible.length === 0 ? (
         <div className="empty">
           <h3>Nothing matches that search</h3>
-          <p>Try a different word, or clear the search and browse the full collection.</p>
+          <p>Try a different word.</p>
           <div className="empty-actions">
             <a className="btn btn-whatsapp btn-sm" href={waLink(`Assalam-o-Alaikum Sameer Garments, I want to see the ${filter}. Please share details.`)}>
               Ask on WhatsApp

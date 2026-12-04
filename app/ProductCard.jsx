@@ -26,12 +26,10 @@ export function Price({ product, pricePkr }) {
   return null;
 }
 
-// Compact product card, per the approved MVP B fix: small text so
-// the card stays compact and both buttons fit side by side.
-// Photo, ONE badge only, name, category + shop, price (only when set),
-// + Add and Order. Detail sheet opens when the card is tapped.
-// Photos are web-sourced style images from the design MVP — stand-ins
-// until the shop supplies its own product photos.
+// Compact product card: small text so the card stays compact and
+// both buttons fit side by side. Photo, ONE badge only, name,
+// category + shop, price (only when set), + Add and Order.
+// Detail sheet opens when the card is tapped.
 export default function ProductCard({ product: p, index = 0, layout = "grid", onSelect, onAdd }) {
   const [added, setAdded] = useState(false);
   const handleAdd = (e) => {

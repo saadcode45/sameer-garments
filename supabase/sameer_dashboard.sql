@@ -165,10 +165,10 @@ insert into public.sameer_settings (key, value) values
 ('wa_display', '0314-7876224'),
 ('address', 'Sadar Bazar, Chowk Azam, Layyah'),
 ('hours', ''),
-('hero_eyebrow', 'The Ivory Edit · Sadar Bazar'),
+('hero_eyebrow', ''),
 ('hero_title_1', 'Two shops.'),
 ('hero_title_2', 'One standard of elegance.'),
-('hero_sub', 'Dono shops, ek hi standard — Gents aur Ladies, Sadar Bazar, Chowk Azam mein ek hi chhat ke neeche. Apni pasand chunein, bag mein daalein, WhatsApp par order karein.'),
+('hero_sub', 'Gents aur Ladies — Sadar Bazar, Chowk Azam. Pasand karein, WhatsApp par order karein.'),
 ('tiktok_handle', '@sameer.garments1'),
 ('announcement', '')
 on conflict (key) do nothing;
