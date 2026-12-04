@@ -84,6 +84,7 @@ export default function AppShell({ products, settings, categories: liveCategorie
   const cats = liveCategories?.length ? liveCategories : bundledCategories;
   const shopFilters = filters?.length ? filters : null;
   const [tab, setTab] = useState("home");
+  const [heroFront, setHeroFront] = useState("ladies");
   const [shopFilter, setShopFilter] = useState("All");
   const [selected, setSelected] = useState(null);
   // Cart: [{slug, qty}], persisted in localStorage. Checkout is
@@ -245,18 +246,45 @@ export default function AppShell({ products, settings, categories: liveCategorie
                   onPointerMove={onHeroMove}
                   onPointerLeave={onHeroLeave}
                 >
-                  <figure className="hero-card hero-card-ladies">
+                  <figure
+                    className={`hero-card hero-card-ladies${heroFront === "ladies" ? " hero-card-front" : " hero-card-back"}`}
+                    onClick={() => setHeroFront("ladies")}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setHeroFront("ladies");
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Bring The Ladies Shop card to the front"
+                    title="Tap to bring forward"
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={HERO_IMAGES.ladies} alt="Ladies navy embroidered formal outfit with dupatta" />
                     <figcaption>The Ladies Shop</figcaption>
                   </figure>
-                  <figure className="hero-card hero-card-gents">
+                  <figure
+                    className={`hero-card hero-card-gents${heroFront === "gents" ? " hero-card-front" : " hero-card-back"}`}
+                    onClick={() => setHeroFront("gents")}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setHeroFront("gents");
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Bring The Gents Shop card to the front"
+                    title="Tap to bring forward"
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={HERO_IMAGES.gents} alt="Gents navy waistcoat worn over a white kurta" />
                     <figcaption>The Gents Shop</figcaption>
                   </figure>
                   <span className="hero-chip">Sadar Bazar · Chowk Azam</span>
                 </div>
+                <p className="hero-tap-hint">Tap either photo to bring it forward</p>
               </div>
             </section>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ProductCard from "./ProductCard";
 import {
   FILTERS,
@@ -68,11 +68,46 @@ export default function Shop({
   const [sort, setSort] = useState("featured");
   const [layout, setLayout] = useState("grid");
 
+  // Category pills are scoped to the shop this page shows, so a
+  // Ladies page never shows Gents categories at 0 (and vice versa).
+  // The scope is the page's shop (gents/ladies) when set, otherwise
+  // the Shop page's current shop filter. Only categories with at
+  // least one product in scope are shown, and counts are computed
+  // over the scoped products so they always match what is shown.
+  const scope = initialShop !== "all" ? initialShop : shop;
+  const scopedProducts = useMemo(
+    () => (scope === "all" ? products : products.filter((p) => p.shop === scope)),
+    [products, scope]
+  );
+  const visibleFilters = useMemo(() => {
+    const list = ["All"];
+    for (const f of FILTERS_LIST.slice(1)) {
+      if (scopedProducts.some((p) => matchesFilter(p, f))) list.push(f);
+    }
+    return list;
+  }, [scopedProducts, FILTERS_LIST]);
   const counts = useMemo(() => {
-    const c = { All: products.length };
-    for (const f of FILTERS_LIST.slice(1)) c[f] = products.filter((p) => matchesFilter(p, f)).length;
+    const c = { All: scopedProducts.length };
+    for (const f of visibleFilters.slice(1)) c[f] = scopedProducts.filter((p) => matchesFilter(p, f)).length;
     return c;
-  }, [products, FILTERS_LIST]);
+  }, [scopedProducts, visibleFilters]);
+
+  // If the scope narrows so the active category no longer exists
+  // on this page (e.g. Shop page shop switched to Gents while
+  // "Kurtis" was selected), fall back to All instead of showing
+  // an empty grid.
+  useEffect(() => {
+    if (filter !== "All" && !visibleFilters.includes(filter)) setFilter("All");
+  }, [visibleFilters, filter]);
+
+  // Short, shop-specific placeholder that fits a 360px screen
+  // without truncating mid-word.
+  const searchPlaceholder =
+    scope === "ladies"
+      ? "Search formals, kurtis, lawn…"
+      : scope === "gents"
+        ? "Search shalwar kameez, waistcoats…"
+        : "Search all styles…";
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -107,7 +142,7 @@ export default function Shop({
           <IconSearch />
           <input
             type="search"
-            placeholder="Search shalwar kameez, waistcoats, lawn…"
+            placeholder={searchPlaceholder}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search products"
@@ -165,7 +200,7 @@ export default function Shop({
         )}
         <p className="chips-label">Category</p>
         <div className="chips chips-swipe" role="tablist" aria-label="Filter by category">
-          {FILTERS_LIST.map((f) => (
+          {visibleFilters.map((f) => (
             <button
               key={f}
               role="tab"

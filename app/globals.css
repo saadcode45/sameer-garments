@@ -29,7 +29,7 @@
 }
 *{box-sizing:border-box}
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
 body{
   margin:0;background:var(--ivory);color:var(--ink);
   font-family:var(--sans);font-weight:400;line-height:1.55;
@@ -66,36 +66,51 @@ p{margin:0}
 /* ---------- Header ---------- */
 .header{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .announce{background:var(--navy);color:#fff;text-align:center;font-size:13px;padding:7px 12px}
-.header-inner{min-height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1;min-width:0}
-.brand-name{font-family:var(--serif);font-size:24px;color:var(--navy);white-space:nowrap}
+.header-inner{min-height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1;min-width:0;flex:1 1 auto}
+.brand-name{font-family:var(--serif);font-size:24px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-name em{font-style:italic;color:var(--brass)}
-.brand-sub{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.header-actions{display:flex;align-items:center;gap:8px}
-.icon-btn,.wa-icon-btn{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--paper);color:var(--navy);text-decoration:none;flex:0 0 auto}
-.icon-btn svg,.wa-icon-btn svg{width:20px;height:20px}
+.brand-sub{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn,.wa-icon-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--paper);color:var(--navy);text-decoration:none;flex:0 0 auto}
+.icon-btn svg,.wa-icon-btn svg{width:19px;height:19px}
 .wa-icon-btn{background:var(--wa);border-color:var(--wa);color:#fff}
+@media (max-width:400px){
+  .brand-name{font-size:19px}
+  .brand-sub{font-size:9px;letter-spacing:.18em}
+  .header-actions{gap:6px}
+  .icon-btn,.wa-icon-btn{width:34px;height:34px}
+  .icon-btn svg,.wa-icon-btn svg{width:17px;height:17px}
+}
 
 /* ---------- Hero ---------- */
-.hero{padding:34px 0 10px}
+.hero{padding:48px 0 10px}
 .hero-eyebrow{font-family:var(--serif);font-style:italic;color:var(--brass);font-size:17px;margin:0 0 10px}
 .hero-title{font-size:clamp(38px,10.5vw,64px);font-weight:700}
 .hero-title span{display:block}
 .hero-sub{margin:14px 0 0;font-size:16px;color:var(--muted);max-width:34em}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .hero-visual{position:relative;margin-top:28px;perspective:1100px;min-height:340px}
-.hero-card{position:absolute;margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lift);background:var(--paper);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease;will-change:transform}
+.hero-card{position:absolute;margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lift);background:var(--paper);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,translate .35s ease,scale .35s ease;will-change:transform;cursor:pointer}
 .hero-card img{width:100%;height:100%;object-fit:cover}
-.hero-card figcaption{position:absolute;left:12px;bottom:12px;background:rgba(13,27,45,.85);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px}
+.hero-card figcaption{position:absolute;left:12px;bottom:12px;background:rgba(13,27,45,.85);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
 .hero-card-ladies{left:0;top:0;width:62%;height:300px;z-index:2}
 .hero-card-gents{right:0;top:52px;width:52%;height:270px;z-index:1}
+/* Tap-to-front: tapping a card brings it forward (z-index swap) with
+   a slide/scale animation; the front card's label is never covered
+   by the other card. translate/scale are separate from the tilt
+   transform, so the 3D tilt still works. */
+.hero-card-front{z-index:2;translate:0 0;scale:1}
+.hero-card-back{z-index:1;translate:0 10px;scale:.96}
+.hero-tap-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
 .hero-chip{position:absolute;right:8px;bottom:6px;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--navy);box-shadow:var(--shadow-card)}
 
 /* ---------- Trust strip ---------- */
 .trust-strip{margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
-.trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 20px;text-align:center}
-.trust-grid strong{display:block;font-family:var(--serif);font-size:16px;color:var(--navy)}
-.trust-grid span{font-size:11px;color:var(--muted)}
+.trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 12px;text-align:center}
+.trust-grid>div{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0}
+.trust-grid strong{display:block;font-family:var(--serif);font-size:15px;color:var(--navy);line-height:1.25;text-wrap:balance}
+.trust-grid span{font-size:10.5px;color:var(--muted);line-height:1.35;text-wrap:balance}
 
 /* ---------- Sections ---------- */
 .section{padding:26px 0 10px}
@@ -151,6 +166,13 @@ p{margin:0}
 .search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--ink)}
 .search-clear{border:0;background:none;color:var(--muted);padding:2px}
 .search-clear svg{width:16px;height:16px}
+/* Small phones: the base .search rules above come after the header
+   media query, so these small-screen search rules must live here,
+   after them, or the base rules win at equal specificity. */
+@media (max-width:400px){
+  .search{padding:10px 12px;gap:6px}
+  .search input{font-size:13px}
+}
 .toolbar-row{display:flex;gap:10px;margin-top:10px;align-items:center}
 .sort{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .sort select{border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:8px 10px;font:inherit;font-size:13px;color:var(--navy);max-width:150px}
