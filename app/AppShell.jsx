@@ -344,10 +344,10 @@ export default function AppShell({ products, settings, categories: liveCategorie
                   <h2>Why Sameer</h2>
                 </div>
                 <ol className="why-list">
-                  <li><span className="why-num">01</span><div><h3>Two shops, one address</h3></div></li>
-                  <li><span className="why-num">02</span><div><h3>Gents &amp; Ladies, under one roof</h3></div></li>
-                  <li><span className="why-num">03</span><div><h3>TikTok par bhi dekhiye</h3></div></li>
-                  <li><span className="why-num">04</span><div><h3>Walk in, or order from home</h3></div></li>
+                  <li><div><h3>Two shops, one address</h3></div></li>
+                  <li><div><h3>Gents &amp; Ladies, under one roof</h3></div></li>
+                  <li><div><h3>TikTok par bhi dekhiye</h3></div></li>
+                  <li><div><h3>Walk in, or order from home</h3></div></li>
                 </ol>
 
                 <div className="view-head" style={{ marginTop: 36 }}>
